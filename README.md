@@ -2,6 +2,20 @@
 
 Aplicativo React Native para gerenciamento de "senhas seguras" (ex.: nomes e senhas) com armazenamento criptografado e autenticação local. Projeto usado como trabalho de conclusão de curso / estudo.
 
+## Participantes
+
+* Eduardo de Oliveira Barros - 2020008
+* Lucas Wagner Pessoa Froes - 2502350
+* Augusto Amorim de Matos - 2500976
+* Gabriel Olimpio Ferreira Francisco - 2502238
+* Lucas Nogueira Cortes - 2501406
+* Haron Cavalaro Moreira - 2103031
+* Marco Antônio Gabriel - 2201777
+* Paulo Ricardo Santos Lima - 1903443
+* Willian de Araujo Julião - 2502529
+* Felipe Neves de Souza - 1601586
+
+
 ## Tecnologias
 - React Native (CLI)
 - TypeScript
