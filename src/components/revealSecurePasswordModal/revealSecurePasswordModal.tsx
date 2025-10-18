@@ -62,7 +62,7 @@ export const RevealSecurePasswordModal = ({ visible, onSubmit, onClose, password
                             ?
                             <>
                                 <View style={{ backgroundColor: 'grey', height: 6, width: 50, borderRadius: 4, marginHorizontal: '40%' }} />
-                                <Text style={{ fontWeight: 'bold', color: '#0D3B66', fontSize: 18}}>Visualizar senha segura</Text>
+                                <Text style={{ fontWeight: 'bold', color: '#0D3B66', fontSize: 18 }}>Visualizar senha segura</Text>
                                 <Text style={{ color: '#0D3B66', fontSize: 16, marginVertical: 8 }}>
                                     Para visualizar a senha segura, por favor, insira sua senha de acesso abaixo.
                                 </Text>
@@ -77,7 +77,11 @@ export const RevealSecurePasswordModal = ({ visible, onSubmit, onClose, password
                             </>
                             :
                             <>
-                                <Text style={{ fontWeight: 'bold', color: '#0D3B66', fontSize: 18, textAlign: 'center', marginBottom: 16 }}>Senha segura</Text>
+                                <View style={{ backgroundColor: 'grey', height: 6, width: 50, borderRadius: 4, marginHorizontal: '40%' }} />
+                                <Text style={{ fontWeight: 'bold', color: '#0D3B66', fontSize: 18}}>Senha segura</Text>
+                                <Text style={{ color: '#0D3B66', fontSize: 16, marginVertical: 8 }}>
+                                    Autenticação realizada com sucesso! Abaixo estão os detalhes da senha segura:
+                                </Text>
                                 <Text style={{ color: '#0D3B66', fontWeight: '500' }}>
                                     Apelido:
                                 </Text>
