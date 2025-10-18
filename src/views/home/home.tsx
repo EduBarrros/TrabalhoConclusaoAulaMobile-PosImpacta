@@ -8,6 +8,7 @@ import { SecurePassword } from '../../models/securePassword';
 import { SecurePasswordCard } from '../../components/securePasswordCard/securePasswordCard';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { RevealSecurePasswordModal } from '../../components/revealSecurePasswordModal/revealSecurePasswordModal';
+import { ConfirmDeleteSecurePasswordModal } from '../../components/confirmDeleteSecurePasswordModal/confirmDeleteSecurePasswordModal';
 
 export default function Home() {
 
@@ -44,7 +45,7 @@ export default function Home() {
         data={ViewService.userSecurePasswords}
         style={{ marginTop: 24 }}
         keyExtractor={(_, index) => index.toString()}
-        renderItem={({ item }: { item: SecurePassword }) => <SecurePasswordCard securePasswordData={item} onReveal={() => ViewService.revealHandler(item)} onOptions={() => null}/>}
+        renderItem={({ item }: { item: SecurePassword }) => <SecurePasswordCard securePasswordData={item} onReveal={() => ViewService.revealHandler(item)} onDelete={() => ViewService.deleteHandler(item) } />}
         contentContainerStyle={{ flexGrow: 1 }}
         ListEmptyComponent={() => (
           <View style={{ flex: 1, alignItems: 'center', paddingTop: '50%' }}>
@@ -70,11 +71,19 @@ export default function Home() {
       />
       <RevealSecurePasswordModal
         onClose={ViewService.closeRevealHandler}
-        onSubmit={ViewService.RevealSecurePassword}
+        onSubmit={ViewService.revealSecurePassword}
         visible={ViewService.showRevealModal}
         password={ViewService.revealPasswordAuth}
         setPassword={ViewService.setRevealPasswordAuth}
         authenticated={ViewService.showSecurePassword}
+        securePasswordData={ViewService.selectedSecurePasswordData}
+      />
+      <ConfirmDeleteSecurePasswordModal
+        onClose={ViewService.closeDeleteHandler}
+        onSubmit={ViewService.deleteSecurePassword}
+        visible={ViewService.showDeleteModal}
+        password={ViewService.deletePasswordAuth}
+        setPassword={ViewService.setDeletePasswordAuth}
         securePasswordData={ViewService.selectedSecurePasswordData}
       />
     </SafeAreaView>

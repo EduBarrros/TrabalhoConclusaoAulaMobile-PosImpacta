@@ -27,7 +27,7 @@ export default function Login() {
         GateKeeper
       </Text>
       <View style={{ padding: 24 }}>
-        <Text style={{ fontSize: 24, fontWeight: 'bold', marginBottom: 8 }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', marginBottom: 8, color: '#0D3B66' }}>
           Acesse sua conta
         </Text>
         <Text style={{ fontSize: 16, color: '#6B7280', marginBottom: 16 }}>

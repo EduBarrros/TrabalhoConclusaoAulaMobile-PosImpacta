@@ -62,11 +62,14 @@ export const RevealSecurePasswordModal = ({ visible, onSubmit, onClose, password
                             ?
                             <>
                                 <View style={{ backgroundColor: 'grey', height: 6, width: 50, borderRadius: 4, marginHorizontal: '40%' }} />
-                                <Text style={{ fontWeight: 'bold', color: '#0D3B66', fontSize: 18, textAlign: 'center', marginBottom: 16 }}>Visualizar senha segura</Text>
+                                <Text style={{ fontWeight: 'bold', color: '#0D3B66', fontSize: 18}}>Visualizar senha segura</Text>
+                                <Text style={{ color: '#0D3B66', fontSize: 16, marginVertical: 8 }}>
+                                    Para visualizar a senha segura, por favor, insira sua senha de acesso abaixo.
+                                </Text>
                                 <Text style={{ color: '#0D3B66', fontWeight: '500' }}>
                                     Senha de acesso
                                 </Text>
-                                <TextField placeholder='Digite sua senha de acesso para vizualizar' value={password} onChangeText={setPassword} secureTextEntry />
+                                <TextField placeholder='Digite sua senha de acesso para visualizar' value={password} onChangeText={setPassword} secureTextEntry />
                                 <View>
                                     <Button text='Visualizar' onPress={onSubmit} />
                                     <Button text='Cancelar' onPress={onClose} type='secondary' />
@@ -84,10 +87,10 @@ export const RevealSecurePasswordModal = ({ visible, onSubmit, onClose, password
                                 <Text style={{ color: '#0D3B66', fontWeight: '500' }}>
                                     Senha:
                                 </Text>
-                                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0D3B66'}}>
+                                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0D3B66' }}>
                                     {securePasswordData?.password}
                                 </Text>
-                                <Button text='Fechar' onPress={onClose}/>
+                                <Button text='Fechar' onPress={onClose} />
                             </>
                     }
                 </View>

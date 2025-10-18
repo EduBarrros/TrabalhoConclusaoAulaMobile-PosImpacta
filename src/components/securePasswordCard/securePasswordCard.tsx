@@ -1,15 +1,14 @@
 import { Text, Pressable, View } from "react-native";
 import Ionicons from '@expo/vector-icons/Ionicons';
-import Entypo from '@expo/vector-icons/Entypo';
 import { SecurePassword } from "../../models/securePassword";
 
 interface SecurePasswordCardProps {
     securePasswordData: SecurePassword;
     onReveal?: () => void;
-    onOptions?: () => void;
+    onDelete?: () => void;
 }
 
-export const SecurePasswordCard = ({ securePasswordData, onReveal, onOptions }: SecurePasswordCardProps) => {
+export const SecurePasswordCard = ({ securePasswordData, onReveal, onDelete }: SecurePasswordCardProps) => {
     return (
         <View style={{
             backgroundColor: '#F9FAFB',
@@ -38,12 +37,12 @@ export const SecurePasswordCard = ({ securePasswordData, onReveal, onOptions }: 
                     <Ionicons name="eye" size={24} color="#0D3B66" />
                 </Pressable>
                 <Pressable
-                    onPress={onOptions}
+                    onPress={onDelete}
                     style={({ pressed }) => [{
                         opacity: pressed ? 0.7 : 1,
                     }]}
                 >
-                    <Entypo name="dots-three-vertical" size={24} color="#0D3B66" />
+                    <Ionicons name="trash" size={24} color="#0D3B66" />
                 </Pressable>
             </View>
         </View>

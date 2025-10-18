@@ -59,7 +59,10 @@ export const CreateSecurePasswordModal = ({ visible, onSubmit, onClose, nickname
           }}
         >
           <View style={{ backgroundColor: 'grey', height: 6, width: 50, borderRadius: 4, marginHorizontal: '40%' }} />
-          <Text style={{ fontWeight: 'bold', color: '#0D3B66', fontSize: 18, textAlign: 'center', marginBottom: 16 }}>Cadastro de senha segura</Text>
+          <Text style={{ fontWeight: 'bold', color: '#0D3B66', fontSize: 18}}>Cadastro de senha segura</Text>
+          <Text style={{ color: '#0D3B66', fontSize: 16, marginVertical: 8 }}>
+            Cadastre uma nova senha segura para armazená-la de forma protegida.
+          </Text>
           <Text style={{ color: '#0D3B66', fontWeight: '500' }}>
             Apelido para a senha segura
           </Text>

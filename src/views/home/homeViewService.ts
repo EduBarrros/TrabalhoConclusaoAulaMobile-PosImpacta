@@ -16,7 +16,9 @@ export const useHomeViewService = () => {
     const [totalSecurePasswords, setTotalSecurePasswords] = React.useState(0);
     const [userSecurePasswords, setUserSecurePasswords] = React.useState<SecurePassword[]>([]);
     const [showRevealModal, setShowRevealModal] = React.useState(false);
+    const [showDeleteModal, setShowDeleteModal] = React.useState(false);
     const [revealPasswordAuth, setRevealPasswordAuth] = React.useState<string>('');
+    const [deletePasswordAuth, setDeletePasswordAuth] = React.useState<string>('');
     const [showSecurePassword, setShowSecurePassword] = React.useState<boolean>(false);
     const [selectedSecurePasswordData, setSelectedSecurePasswordData] = React.useState<SecurePassword | null>(null);
 
@@ -83,6 +85,16 @@ export const useHomeViewService = () => {
             return;
         }
 
+        if (password !== confirmPassword) {
+            Notifier.showNotification({
+                title: "Atenção!",
+                description: "As senhas não coincidem.",
+                duration: 4000,
+                showAnimationDuration: 800,
+            });
+            return;
+        }
+
         try {
             const selectedUserId = await getSecureItem('selectedUserId');
 
@@ -94,6 +106,16 @@ export const useHomeViewService = () => {
             };
 
             const securePasswords: SecurePassword[] = await getSecureItem('SecurePassword') || [];
+
+            if(securePasswords.find(sp => sp.userId === selectedUserId && sp.name === nickname)) {
+                Notifier.showNotification({
+                    title: "Atenção!",
+                    description: "Você já possui uma senha segura com esse nome.",
+                    duration: 4000,
+                    showAnimationDuration: 800,
+                });
+                return;
+            }
 
             securePasswords.push(newSecurePassword);
 
@@ -150,7 +172,7 @@ export const useHomeViewService = () => {
         }
     }
 
-    const RevealSecurePassword = async () => {
+    const revealSecurePassword = async () => {
         try {
             const users = await getSecureItem('users') || [];
 
@@ -194,6 +216,61 @@ export const useHomeViewService = () => {
         setSelectedSecurePasswordData(null);
     }
 
+    const deleteHandler = (securePassword: SecurePassword) => {
+        setSelectedSecurePasswordData(securePassword);
+        setShowDeleteModal(true);
+    }
+
+    const closeDeleteHandler = () => {
+        setShowDeleteModal(false);
+        setSelectedSecurePasswordData(null);
+    }  
+
+    const deleteSecurePassword = async () => {
+        try {
+
+            const users = await getSecureItem('users') || [];
+
+            const selectedUserId = await getSecureItem('selectedUserId');
+
+            const currentUser = users.find((user: any) => user.id === selectedUserId);
+
+            if (currentUser?.password !== deletePasswordAuth) {
+                Notifier.showNotification({
+                    title: "Atenção!",
+                    description: "Senha de acesso incorreta.",
+                    duration: 4000,
+                    showAnimationDuration: 800,
+                });
+                return;
+            }
+
+            const updatedSecurePasswords = userSecurePasswords.filter(sp => sp.id !== selectedSecurePasswordData?.id);
+            await setSecureItem('SecurePassword', updatedSecurePasswords);
+
+            setShowDeleteModal(false);
+            setDeletePasswordAuth('');
+            setSelectedSecurePasswordData(null);
+
+            Notifier.showNotification({
+                title: "Sucesso!",
+                description: "Senha segura deletada com sucesso.",
+                duration: 4000,
+                showAnimationDuration: 800,
+            });
+            getTotalSecurePasswords();
+            getUserSecurePasswords();
+        } catch (error) {
+            Notifier.showNotification({
+                title: "Erro",
+                description: "Não foi possível deletar a senha segura.",
+                duration: 4000,
+                showAnimationDuration: 800,
+            });
+            console.error('deleteSecurePassword error:', error);
+        }
+    };
+
     return {
         sendToRegister,
         showCreateModal,
@@ -213,10 +290,17 @@ export const useHomeViewService = () => {
         setShowRevealModal,
         revealPasswordAuth,
         setRevealPasswordAuth,
-        RevealSecurePassword,
+        revealSecurePassword,
         showSecurePassword,
         revealHandler,
         selectedSecurePasswordData,
-        closeRevealHandler
+        closeRevealHandler,
+        deleteSecurePassword,
+        showDeleteModal,
+        setShowDeleteModal,
+        deleteHandler,
+        closeDeleteHandler,
+        deletePasswordAuth,
+        setDeletePasswordAuth,
     };
 };
