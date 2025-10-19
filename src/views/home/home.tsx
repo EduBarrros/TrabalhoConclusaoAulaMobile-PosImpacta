@@ -9,6 +9,7 @@ import { SecurePasswordCard } from '../../components/securePasswordCard/securePa
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { RevealSecurePasswordModal } from '../../components/revealSecurePasswordModal/revealSecurePasswordModal';
 import { ConfirmDeleteSecurePasswordModal } from '../../components/confirmDeleteSecurePasswordModal/confirmDeleteSecurePasswordModal';
+import { EditSecurePasswordModal } from '../../components/editSecurePasswordModal/editSecurePasswordModal';
 
 export default function Home() {
 
@@ -45,7 +46,14 @@ export default function Home() {
         data={ViewService.userSecurePasswords}
         style={{ marginTop: 24 }}
         keyExtractor={(_, index) => index.toString()}
-        renderItem={({ item }: { item: SecurePassword }) => <SecurePasswordCard securePasswordData={item} onReveal={() => ViewService.revealHandler(item)} onDelete={() => ViewService.deleteHandler(item) } />}
+        renderItem={({ item }: { item: SecurePassword }) =>
+          <SecurePasswordCard
+            securePasswordData={item}
+            onReveal={() => ViewService.revealHandler(item)}
+            onDelete={() => ViewService.deleteHandler(item)}
+            onEdit={() => ViewService.editHandler(item)}
+          />
+        }
         contentContainerStyle={{ flexGrow: 1 }}
         ListEmptyComponent={() => (
           <View style={{ flex: 1, alignItems: 'center', paddingTop: '50%' }}>
@@ -85,6 +93,20 @@ export default function Home() {
         password={ViewService.deletePasswordAuth}
         setPassword={ViewService.setDeletePasswordAuth}
         securePasswordData={ViewService.selectedSecurePasswordData}
+      />
+      <EditSecurePasswordModal
+        visible={ViewService.showEditModal}
+        onClose={ViewService.closeEditHandler}
+        onSubmit={ViewService.editSecurePassword}
+        nickname={ViewService.editedNickname}
+        setNickName={ViewService.setEditedNickname}
+        password={ViewService.editedPassword}
+        setPassword={ViewService.setEditedPassword}
+        confirmPassword={ViewService.editedConfirmPassword}
+        setConfirmPassword={ViewService.setEditedConfirmPassword}
+        authenticated={ViewService.editAutenticated}
+        authPassword={ViewService.editPasswordAuth}
+        setAuthPassword={ViewService.setEditPasswordAuth}
       />
     </SafeAreaView>
   );

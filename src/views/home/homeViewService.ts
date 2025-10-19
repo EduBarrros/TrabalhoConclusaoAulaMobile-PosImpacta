@@ -13,13 +13,19 @@ export const useHomeViewService = () => {
     const [nickname, setNickname] = React.useState('');
     const [password, setPassword] = React.useState('');
     const [confirmPassword, setConfirmPassword] = React.useState('');
+    const [editedNickname, setEditedNickname] = React.useState('');
+    const [editedPassword, setEditedPassword] = React.useState('');
+    const [editedConfirmPassword, setEditedConfirmPassword] = React.useState('');
     const [totalSecurePasswords, setTotalSecurePasswords] = React.useState(0);
     const [userSecurePasswords, setUserSecurePasswords] = React.useState<SecurePassword[]>([]);
     const [showRevealModal, setShowRevealModal] = React.useState(false);
     const [showDeleteModal, setShowDeleteModal] = React.useState(false);
+    const [showEditModal, setShowEditModal] = React.useState(false);
     const [revealPasswordAuth, setRevealPasswordAuth] = React.useState<string>('');
     const [deletePasswordAuth, setDeletePasswordAuth] = React.useState<string>('');
+    const [editPasswordAuth, setEditPasswordAuth] = React.useState<string>('');
     const [showSecurePassword, setShowSecurePassword] = React.useState<boolean>(false);
+    const [editAutenticated, setEditAuthenticated] = React.useState<boolean>(false);
     const [selectedSecurePasswordData, setSelectedSecurePasswordData] = React.useState<SecurePassword | null>(null);
 
     React.useEffect(() => {
@@ -107,7 +113,7 @@ export const useHomeViewService = () => {
 
             const securePasswords: SecurePassword[] = await getSecureItem('SecurePassword') || [];
 
-            if(securePasswords.find(sp => sp.userId === selectedUserId && sp.name === nickname)) {
+            if (securePasswords.find(sp => sp.userId === selectedUserId && sp.name === nickname)) {
                 Notifier.showNotification({
                     title: "Atenção!",
                     description: "Você já possui uma senha segura com esse nome.",
@@ -224,7 +230,7 @@ export const useHomeViewService = () => {
     const closeDeleteHandler = () => {
         setShowDeleteModal(false);
         setSelectedSecurePasswordData(null);
-    }  
+    }
 
     const deleteSecurePassword = async () => {
         try {
@@ -271,6 +277,95 @@ export const useHomeViewService = () => {
         }
     };
 
+    const editHandler = (securePassword: SecurePassword) => {
+        setSelectedSecurePasswordData(securePassword);
+        setShowEditModal(true);
+        setEditPasswordAuth('');
+    }
+
+    const closeEditHandler = () => {
+        setShowEditModal(false);
+        setSelectedSecurePasswordData(null);
+        setEditPasswordAuth('');
+        setEditAuthenticated(false);
+        setEditedNickname('');
+        setEditedPassword('');
+        setEditedConfirmPassword('');
+    }
+
+    const editSecurePassword = async () => {
+        try {
+            if (!editAutenticated) {
+                const users = await getSecureItem('users') || [];
+
+                const selectedUserId = await getSecureItem('selectedUserId');
+
+                const currentUser = users.find((user: any) => user.id === selectedUserId);
+
+                if (currentUser?.password !== editPasswordAuth) {
+                    Notifier.showNotification({
+                        title: "Atenção!",
+                        description: "Senha de acesso incorreta.",
+                        duration: 4000,
+                        showAnimationDuration: 800,
+                    });
+                    return;
+                }
+
+                setEditAuthenticated(true);
+                return;
+            }
+
+            if (editedPassword !== editedConfirmPassword) {
+                Notifier.showNotification({
+                    title: "Atenção!",
+                    description: "As senhas não coincidem.",
+                    duration: 4000,
+                    showAnimationDuration: 800,
+                });
+                return;
+            }
+
+            const index = userSecurePasswords.findIndex(sp => sp.id === selectedSecurePasswordData?.id);
+
+            if (index !== -1) {
+                userSecurePasswords[index].name = editedNickname || userSecurePasswords[index].name;
+                userSecurePasswords[index].password = editedPassword || userSecurePasswords[index].password;
+
+                await setSecureItem('SecurePassword', userSecurePasswords);
+
+                Notifier.showNotification({
+                    title: "Sucesso!",
+                    description: "Senha segura editada com sucesso.",
+                    duration: 4000,
+                    showAnimationDuration: 800,
+                });
+                setShowEditModal(false);
+                setEditedNickname('');
+                setEditedPassword('');
+                setEditedConfirmPassword('');
+                setEditPasswordAuth('');
+                setSelectedSecurePasswordData(null);
+                getUserSecurePasswords();
+            } else {
+                Notifier.showNotification({
+                    title: "Erro",
+                    description: "Senha segura não encontrada.",
+                    duration: 4000,
+                    showAnimationDuration: 800,
+                });
+            }
+        } catch (error) {
+            Notifier.showNotification({
+                title: "Erro",
+                description: "Não foi possível verificar a senha de acesso.",
+                duration: 4000,
+                showAnimationDuration: 800,
+            });
+            console.error('editSecurePassword error:', error);
+        }
+    }
+
     return {
         sendToRegister,
         showCreateModal,
@@ -302,5 +397,20 @@ export const useHomeViewService = () => {
         closeDeleteHandler,
         deletePasswordAuth,
         setDeletePasswordAuth,
+        showEditModal,
+        setShowEditModal,
+        editPasswordAuth,
+        setEditPasswordAuth,
+        editHandler,
+        closeEditHandler,
+        editSecurePassword,
+        editedNickname,
+        setEditedNickname,
+        editedPassword,
+        setEditedPassword,
+        editedConfirmPassword,
+        setEditedConfirmPassword,
+        editAutenticated,
+        setEditAuthenticated
     };
 };

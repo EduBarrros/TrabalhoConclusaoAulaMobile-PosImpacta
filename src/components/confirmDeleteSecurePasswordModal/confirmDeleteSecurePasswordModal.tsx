@@ -4,7 +4,7 @@ import { TextField } from '../textField/textField';
 import { Button } from '../button/button';
 import { SecurePassword } from '../../models/securePassword';
 
-interface RevealSecurePasswordModalProps {
+interface DeleteSecurePasswordModalProps {
     visible: boolean;
     onSubmit: () => void;
     onClose: () => void;
@@ -13,7 +13,7 @@ interface RevealSecurePasswordModalProps {
     securePasswordData?: SecurePassword | null;
 }
 
-export const ConfirmDeleteSecurePasswordModal = ({ visible, onSubmit, onClose, password, setPassword, securePasswordData }: RevealSecurePasswordModalProps) => {
+export const ConfirmDeleteSecurePasswordModal = ({ visible, onSubmit, onClose, password, setPassword, securePasswordData }: DeleteSecurePasswordModalProps) => {
     const fadeAnim = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {

@@ -71,7 +71,7 @@ export const RevealSecurePasswordModal = ({ visible, onSubmit, onClose, password
                                 </Text>
                                 <TextField placeholder='Digite sua senha de acesso para visualizar' value={password} onChangeText={setPassword} secureTextEntry />
                                 <View>
-                                    <Button text='Visualizar' onPress={onSubmit} />
+                                    <Button text='Validar' onPress={onSubmit} />
                                     <Button text='Cancelar' onPress={onClose} type='secondary' />
                                 </View>
                             </>

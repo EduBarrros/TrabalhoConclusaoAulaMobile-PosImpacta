@@ -6,9 +6,10 @@ interface SecurePasswordCardProps {
     securePasswordData: SecurePassword;
     onReveal?: () => void;
     onDelete?: () => void;
+    onEdit?: () => void;
 }
 
-export const SecurePasswordCard = ({ securePasswordData, onReveal, onDelete }: SecurePasswordCardProps) => {
+export const SecurePasswordCard = ({ securePasswordData, onReveal, onDelete, onEdit }: SecurePasswordCardProps) => {
     return (
         <View style={{
             backgroundColor: '#F9FAFB',
@@ -27,7 +28,7 @@ export const SecurePasswordCard = ({ securePasswordData, onReveal, onDelete }: S
             <Text style={{ fontSize: 18, color: '#0D3B66' }}>
                 {securePasswordData.name}
             </Text>
-            <View style={{ flexDirection: 'row', gap: 24 }}>
+            <View style={{ flexDirection: 'row', gap: 12 }}>
                 <Pressable
                     onPress={onReveal}
                     style={({ pressed }) => [{
@@ -35,6 +36,14 @@ export const SecurePasswordCard = ({ securePasswordData, onReveal, onDelete }: S
                     }]}
                 >
                     <Ionicons name="eye" size={24} color="#0D3B66" />
+                </Pressable>
+                 <Pressable
+                    onPress={onEdit}
+                    style={({ pressed }) => [{
+                        opacity: pressed ? 0.7 : 1,
+                    }]}
+                >
+                   <Ionicons name="cog" size={24} color="#0D3B66" />
                 </Pressable>
                 <Pressable
                     onPress={onDelete}

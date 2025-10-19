@@ -1,38 +1,88 @@
-# TrabalhoConclusaoAulaMobile-PosImpacta
+# 🧩 TrabalhoConclusaoAulaMobile-PosImpacta
 
-Aplicativo React Native para gerenciamento de "senhas seguras" (ex.: nomes e senhas) com armazenamento criptografado e autenticação local. Projeto usado como trabalho de conclusão de curso / estudo.
+Aplicativo **React Native** desenvolvido como **trabalho de conclusão** da disciplina de Desenvolvimento Mobile na Pós Impacta.
+O projeto consiste em um **aplicativo de controle de acesso**, conforme o tema proposto, evoluído para um **cofre de senhas seguras** com **armazenamento local criptografado** e **autenticação local**.
 
-## Participantes
+---
 
-* Eduardo de Oliveira Barros - 2020008
-* Lucas Wagner Pessoa Froes - 2502350
-* Augusto Amorim de Matos - 2500976
-* Gabriel Olimpio Ferreira Francisco - 2502238
-* Lucas Nogueira Cortes - 2501406
-* Haron Cavalaro Moreira - 2103031
-* Marco Antônio Gabriel - 2201777
-* Paulo Ricardo Santos Lima - 1903443
-* Willian de Araujo Julião - 2502529
-* Felipe Neves de Souza - 1601586
+## 🎯 Contexto
 
+Este projeto segue **a opção 2** apresentada na atividade do **Classroom**, que previa:
 
-## Tecnologias
-- React Native (CLI)
-- TypeScript
-- @react-navigation/native
-- react-native-notifier
-- react-native-gesture-handler
-- @react-native-async-storage/async-storage (com wrapper/encrypted storage)
+**Critérios de aceite:**
 
-## Requisitos (desenvolvimento)
-- Node.js 16+ (ou compatível)
-- Yarn ou npm
-- JDK + Android SDK (para Windows)
-- Dispositivo/emulador Android configurado
-- (macOS) Xcode para iOS
+* Desenvolver um aplicativo de controle de acesso contendo:
 
-## Instalação
-Abra o terminal no diretório do projeto (Windows):
+  * Tela de login
+  * Tela de listagem
+  * Tela de cadastro e atualização de usuário
+* Utilizar **armazenamento local** com [AsyncStorage](https://react-native-async-storage.github.io/async-storage/docs/usage)
+
+---
+
+## 💡 Proposta e aprimoramentos
+
+A proposta original foi **mantida integralmente**, porém o grupo optou por **aperfeiçoar a implementação**, agregando **melhorias de segurança e experiência de uso** sem fugir do tema central de **controle de acesso local**.
+
+1. **Foco do app**
+   O aplicativo atua como um **cofre de senhas**, permitindo ao usuário armazenar suas credenciais de forma **segura e criptografada** no dispositivo.
+
+2. **Estrutura funcional**
+   O app conta com:
+
+   * **4 telas principais:** Inicial, Login, Cadastro e Home
+   * **4 modais inferiores:** Cadastro, Visualização, Edição e Exclusão
+
+3. **Segurança aprimorada**
+   Em conjunto com o **AsyncStorage**, foi implementado um fluxo de **criptografia de dados** utilizando a biblioteca **CryptoJS**, garantindo uma camada adicional de proteção às informações sensíveis.
+
+4. **Configuração para avaliação**
+   O arquivo `.env` foi **intencionalmente commitado** apenas para **facilitar a avaliação do professor**, sem impacto em segurança real do projeto.
+
+---
+
+## 👥 Participantes
+
+| Nome                               | RA      |
+| ---------------------------------- | ------- |
+| Eduardo de Oliveira Barros         | 2020008 |
+| Lucas Wagner Pessoa Froes          | 2502350 |
+| Augusto Amorim de Matos            | 2500976 |
+| Gabriel Olimpio Ferreira Francisco | 2502238 |
+| Lucas Nogueira Cortes              | 2501406 |
+| Haron Cavalaro Moreira             | 2103031 |
+| Marco Antônio Gabriel              | 2201777 |
+| Paulo Ricardo Santos Lima          | 1903443 |
+| Willian de Araujo Julião           | 2502529 |
+| Felipe Neves de Souza              | 1601586 |
+
+---
+
+## ⚙️ Tecnologias
+
+* **React Native (CLI)**
+* **TypeScript**
+* **@react-navigation/native**
+* **react-native-notifier**
+* **react-native-gesture-handler**
+* **@react-native-async-storage/async-storage** (com wrapper para criptografia via **CryptoJS**)
+
+---
+
+## 🧱 Requisitos de desenvolvimento
+
+* Node.js 16+
+* Yarn ou npm
+* JDK + Android SDK (para Windows)
+* Emulador ou dispositivo Android configurado
+* (Opcional — macOS) Xcode para build iOS
+
+---
+
+## 🚀 Instalação
+
+Abra o terminal no diretório do projeto:
+
 ```bash
 cd e:\Projetos\TrabalhoConclusaoAulaMobile-PosImpacta
 yarn install
@@ -40,82 +90,109 @@ yarn install
 npm install
 ```
 
-Se estiver usando dependências nativas, execute:
+Se estiver em macOS, rode:
+
 ```bash
-npx pod-install ios   # apenas para MACos
+npx pod-install ios
 ```
 
-## Rodando (Android, Windows)
-1. Inicie o emulador Android ou conecte um dispositivo.
-2. Inicie Metro:
+---
+
+## ▶️ Execução (Android)
+
+1. Inicie o emulador Android ou conecte o dispositivo.
+2. Inicie o servidor Metro:
+
 ```bash
 yarn start
 # ou
 npm run start
 ```
-3. Em outro terminal, rode o app:
+
+3. Em outro terminal:
+
 ```bash
 npx react-native run-android
 ```
 
-## Estrutura principal do projeto
-- App.tsx — ponto de entrada (aqui está o NotifierWrapper)
-- src/
-  - views/ — telas e seus hooks/services (ex.: home, register)
-  - navigation/ — rotas e navegação
-  - services/storage/ — wrapper para armazenamento seguro (getSecureItem / setSecureItem)
-  - models/ — tipos (User, SecurePassword, ...)
-  - components/ — componentes reutilizáveis
+---
 
-## Scripts úteis (package.json)
-- start (inicia Metro)
-- android / ios (se presentes) — build e execução por plataforma
+## 🗂️ Estrutura principal do projeto
 
-Exemplo:
-```bash
-yarn start
-yarn android
+```
+App.tsx                      # Ponto de entrada (NotifierWrapper)
+src/
+ ├─ views/                   # Telas e hooks (login, home, register etc.)
+ ├─ navigation/              # Configuração de rotas
+ ├─ services/storage/        # Wrapper seguro (getSecureItem / setSecureItem)
+ ├─ models/                  # Modelos e tipos (User, SecurePassword...)
+ └─ components/              # Componentes reutilizáveis
 ```
 
-# Fluxos do projeto
+---
 
-## Tela inicial
+## 📜 Scripts úteis (package.json)
 
-![alt text](./src/assets/image.png)
+```bash
+yarn start         # Inicia Metro
+yarn android       # Build e execução Android
+```
 
-## Tela de cadastro
+---
 
-![alt text](./src/assets/image-1.png)
+## 📸 Fluxos do projeto
 
-## Tela de login
+### Tela inicial
 
-![alt text](./src/assets/image-2.png)
+![tela inicial](./src/assets/telaInicial.png)
 
-## Tela principal(Sem registros)
+### Tela de cadastro
 
-![alt text](./src/assets/image-3.png)
+![tela cadastro](./src/assets/telaCadastro.png)
 
-## Tela principal - Modal de cadastro
+### Tela de login
 
-![alt text](./src/assets/image-5.png)
+![tela login](./src/assets/telaLogin.png)
 
-## Tela principal(Com registros)
+### Tela principal (sem registros)
 
-![alt text](./src/assets/image-4.png)
+![sem registros](./src/assets/telaPrincipalSemRegistro.png)
 
-## Tela principal - Modal de visualização de senha cadastrada
+### Tela principal – Modal de cadastro
 
-### Autenticação de senha de acesso
+![modal cadastro](./src/assets/modalCadastro.png)
 
-![alt text](./src/assets/image-6.png)
+### Tela principal (com registros)
 
-### Visualização de senha cadastrada
+![com registros](./src/assets/telaPrincipalComRegistro.png)
 
-![alt text](./src/assets/image-9.png)
+### Modal de visualização de senha
 
-## Tela principal - Modal de exclusão de senha cadastrada
+#### Autenticação de senha de acesso
 
-![alt text](./src/assets/image-8.png)
+![autenticação visualização](./src/assets/modalAutenticacaoVisualizacao.png)
 
-## Licença
-Projeto de estudo — adaptar conforme necessidade / política da instituição.
+#### Visualização de senha cadastrada
+
+![visualização senha](./src/assets/modalVisualizacaoSenha.png)
+
+### Modal de exclusão de senha
+
+![modal exclusão](./src/assets/modalExclusao.png)
+
+### Modal de edição de registro
+
+#### Autenticação de senha de acesso
+
+![autenticação edição](./src/assets/modalAutenticacaoEdicao.png)
+
+#### Edição de campos
+
+![modal edição](./src/assets/modalEdicao.png)
+
+---
+
+## 📄 Licença
+
+Projeto acadêmico desenvolvido para fins de estudo.
+Pode ser adaptado conforme políticas institucionais ou necessidades individuais.
